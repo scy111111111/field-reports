@@ -7,6 +7,8 @@
 ## 在线版（推荐先看这个）
 
 - 一页学习地图（可视化）：[`ai-data-dev-learning-map.html`](../ai-data-dev-learning-map.html)
+- **阅读 Markdown**：GitHub 仓库内点 `.md` 会直接渲染；在 Pages 上请把地址里的 `.md` 去掉（Jekyll 已渲染为 HTML），例如
+  `/docs/01-handbook/learning-manual`、`/docs/02-practice/practice-manual`。本页的渲染版就是 `/docs/`。
 
 ## 分类目录
 
