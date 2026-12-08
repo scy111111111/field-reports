@@ -8,3 +8,16 @@ html访问
 | [ai-data-dev-learning-map.html](ai-data-dev-learning-map.html) | AI 原生数据开发 · 学习地图（五层架构 / 两个 LOOP / 剧本 / 本体与语义层 / 门禁 / 反模式） |
 | [内场.html](内场.html) | 智能文案效果分析报告（内场） |
 | [外场.html](外场.html) | 智能文案效果分析报告（外场） |
+
+## 文档库
+
+AI 原生数据开发主题的 Markdown 资料，按类别归档在 [`docs/`](docs/README.md)：
+
+| 类别 | 入口 | 内容 |
+|---|---|---|
+| ① 学习手册 | [docs/01-handbook/learning-manual.md](docs/01-handbook/learning-manual.md) | 五层架构 / 两个 LOOP / 本体 / 语义层 / 角色 / 实验证据 |
+| ② 实践手册 | [docs/02-practice/practice-manual.md](docs/02-practice/practice-manual.md) | 14 个模板 / 门禁清单 / 30-60-90 天路线 |
+| ③ 素材原文 | [docs/03-sources/](docs/03-sources/) | 3 篇 JoySpace 文档 + 3 场会议纪要 |
+| ④ 外部参考 | [docs/04-references/data-ontology-lock-in.md](docs/04-references/data-ontology-lock-in.md) | 本体锁定机制与五条自有化原则 |
+
+总索引：[docs/README.md](docs/README.md)｜可视化：[ai-data-dev-learning-map.html](ai-data-dev-learning-map.html)

@@ -1,0 +1,53 @@
+# AI 原生数据开发 · 文档库
+
+> 主题：把「AI 写 SQL」升级为「可交付、可审计、可沉淀」的数据开发流水线。
+> 素材来源：6 份内部材料（3 篇 JoySpace 文档 + 3 场会议纪要）+ 1 篇外部研究。
+> 维护：sunchenyu8｜整理日期：2026-12-08｜版本：v1.1
+
+## 在线版（推荐先看这个）
+
+- 一页学习地图（可视化）：[`ai-data-dev-learning-map.html`](../ai-data-dev-learning-map.html)
+
+## 分类目录
+
+| 类别 | 文件 | 内容 | 建议读者 |
+|---|---|---|---|
+| **① 学习手册** | [`01-handbook/learning-manual.md`](01-handbook/learning-manual.md) | 原理与机制：四个断点、五类失败、五层架构、两个 LOOP、剧本、本体、语义层、B0–B5、思维链、角色、实验证据、14 条反模式、两周路径（约 4.8 万字） | 所有人；第一次接触者从头读 |
+| **② 实践手册** | [`02-practice/practice-manual.md`](02-practice/practice-manual.md) | 可直接抄用：30/60/90 天路线、S0–S5 与 B0–B5 清单、改表七步、14 个模板（PRD 六要素 / contract.json / assets.json / 本体五要素 / 澄清问题卡 / 剧本卡 / SQL 三层注释 / 开发推理过程 / 验收报告 / 评测集 / 回流申请单 / 依赖台账）、G0–G5 门禁、10 个过程指标（约 2.8 万字） | 要动手的人；按需查模板 |
+| **③ 素材原文** | [`03-sources/01-wealth-ai-data-dev-sharing.md`](03-sources/01-wealth-ai-data-dev-sharing.md) | 《财富AI数开实践分享》全文导出（主来源：五层架构 / 两个 LOOP / B0–B5 / NL2DSL2SQL / 2×2 实验） | 想追溯出处的人 |
+| | [`03-sources/02-datastack-modeling-workflow.md`](03-sources/02-datastack-modeling-workflow.md) | 《蓝军--DataStack 数据建模全流程》（本体 OSI / 三环节 / 资产四级 / 剧本库建设） | 同上 |
+| | [`03-sources/03-data-bp-role.md`](03-sources/03-data-bp-role.md) | 《数据BP 角色方案》（三角色 / 必答三问 / 不做清单 / S0–S5 / G0–G5 / 能力模型 L1–L3 / 三件套标准） | 角色设计与汇报 |
+| | [`03-sources/04-joyminutes-requirement-review-20261208.md`](03-sources/04-joyminutes-requirement-review-20261208.md) | 慧记·需求评审落地推进（需求三分类、验收 6 要素 2+4、个人化本体模板、打回机制） | 落地推进组 |
+| | [`03-sources/05-joyminutes-wealth-sharing-20261208.md`](03-sources/05-joyminutes-wealth-sharing-20261208.md) | 慧记·财富AI数开实践分享（版本三台阶、三痛点、四层架构、Playbook 需求分布、改表三步） | 同上 |
+| | [`03-sources/06-joyminutes-brd-prd-trd-20261204.md`](03-sources/06-joyminutes-brd-prd-trd-20261204.md) | 慧记·BRD→PRD→TRD 流程讨论（阶段边界、澄清两层次、澄清成本 20 问题/2–4h、质量门禁） | 流程设计者 |
+| **④ 外部参考** | [`04-references/data-ontology-lock-in.md`](04-references/data-ontology-lock-in.md) | 《数据本体：一种更温和的锁定》（Constellation Research）：本体锁定机制、五条自有化原则、内部锁定四形态 | 负责本体治理 / 汇报风险的人 |
+
+## 三条阅读路径
+
+**A. 新人两周上手**：学习手册 Part 1 → Part 2 → Part 5（跟着案例走一遍）→ 实践手册 30/60/90 天路线
+
+**B. 要动手建自己的场景**：学习手册 Part 2、3 → 实践手册 2.1 S0–S5、2.2 B0–B5、3.7 本体五要素表、3.3 澄清问题卡
+
+**C. 向上汇报 / 统一标准**：学习手册 1.3 实验证据、Part 2 五层架构、Part 4 角色分工 → 外部参考（锁定与自有化）
+
+## 一句话结论
+
+> AI 缺的不是 SQL 能力，是一层把业务语言编译成数据语言的工程结构：
+> **Playbook 先路由，本体补全语义，语义层绑定指标，物理层做校验，工作流执行交付**；
+> 两个 LOOP 驱动（生产续跑 + 知识回流），**单需求隔离是正确性前提**。
+
+## 关键数字（出处已在手册标注）
+
+| 指标 | 数值 |
+|---|---|
+| 规模化验收准确率 | 10 个需求 4 小时并行，9 个通过（**90%**） |
+| 团队周交付 | 5 人团队从 **8 → 18** |
+| 准确率三级跳 | 11.09 **40–50%** → 11.20 **80%+** → 12.01 **90%+** |
+| 冷启动 | 本体+数搭 **85%**；skill+数搭 **90%** |
+| 实验对比 | 本体+工具 多窗口 **75%** vs 原始知识 33% vs 多 Agent 自编排 **0%** |
+
+## 归档说明
+
+- 3 篇 JoySpace 文档为原文导出（图片为外链，需登录可见；2 处图形未导出已标注）；
+- 3 篇会议纪要按慧记「智能纪要」整理，**非逐字转写**，语音转写误差已在文中标注（如「分体模型」实为「本体模型」）；
+- 外部参考为要点提炼与结构化转述，引用观点请标注原作者与发布日期。
