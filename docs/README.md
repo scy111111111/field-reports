@@ -23,6 +23,10 @@
 | | [`03-sources/05-joyminutes-wealth-sharing-20261208.md`](03-sources/05-joyminutes-wealth-sharing-20261208.md) | 慧记·财富AI数开实践分享（版本三台阶、三痛点、四层架构、Playbook 需求分布、改表三步） | 同上 |
 | | [`03-sources/06-joyminutes-brd-prd-trd-20261204.md`](03-sources/06-joyminutes-brd-prd-trd-20261204.md) | 慧记·BRD→PRD→TRD 流程讨论（阶段边界、澄清两层次、澄清成本 20 问题/2–4h、质量门禁） | 流程设计者 |
 | **④ 外部参考** | [`04-references/data-ontology-lock-in.md`](04-references/data-ontology-lock-in.md) | 《数据本体：一种更温和的锁定》（Constellation Research）：本体锁定机制、五条自有化原则、内部锁定四形态 | 负责本体治理 / 汇报风险的人 |
+| **⑤ 补充资料** | [`05-supplements/README.md`](05-supplements/README.md) | 可落地的外部标准与开源实现：筛选标准、覆盖范围、与架构的对应关系 | 做技术选型与方案评审 |
+| | [`05-supplements/standards-and-toolkit.md`](05-supplements/standards-and-toolkit.md) | 7 项事实卡片（Apache Ossie / ODCS / OpenLineage / sqlglot / Cube / BIRD / GX）：是什么、对应哪环、最小落地动作、怎么验证 | 同上 |
+| | [`05-supplements/recipes.md`](05-supplements/recipes.md) | 6 个配方：改表校验、字段级血缘、契约映射、语义导出、评测集、门禁流水线（含**实测输出**） | 要动手落地的人 |
+| | [`05-supplements/tools/sql_guard.py`](05-supplements/tools/sql_guard.py) | 可直接跑的改表校验器 + `samples/` 三份样例 SQL | 数据开发 / CI |
 
 ## 三条阅读路径
 

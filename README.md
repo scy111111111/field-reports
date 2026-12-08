@@ -19,5 +19,6 @@ AI 原生数据开发主题的 Markdown 资料，按类别归档在 [`docs/`](do
 | ② 实践手册 | [docs/02-practice/practice-manual.md](docs/02-practice/practice-manual.md) | 14 个模板 / 门禁清单 / 30-60-90 天路线 |
 | ③ 素材原文 | [docs/03-sources/](docs/03-sources/) | 3 篇 JoySpace 文档 + 3 场会议纪要 |
 | ④ 外部参考 | [docs/04-references/data-ontology-lock-in.md](docs/04-references/data-ontology-lock-in.md) | 本体锁定机制与五条自有化原则 |
+| ⑤ 补充资料 | [docs/05-supplements/README.md](docs/05-supplements/README.md) | 可落地的外部标准与开源实现（Ossie / ODCS / OpenLineage / sqlglot / Cube / BIRD / GX）+ 6 个可执行配方 |
 
 总索引：[docs/README.md](docs/README.md)｜可视化：[ai-data-dev-learning-map.html](ai-data-dev-learning-map.html)
