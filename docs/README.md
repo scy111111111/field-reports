@@ -27,6 +27,8 @@
 | | [`05-supplements/standards-and-toolkit.md`](05-supplements/standards-and-toolkit.md) | 7 项事实卡片（Apache Ossie / ODCS / OpenLineage / sqlglot / Cube / BIRD / GX）：是什么、对应哪环、最小落地动作、怎么验证 | 同上 |
 | | [`05-supplements/recipes.md`](05-supplements/recipes.md) | 6 个配方：改表校验、字段级血缘、契约映射、语义导出、评测集、门禁流水线（含**实测输出**） | 要动手落地的人 |
 | | [`05-supplements/tools/sql_guard.py`](05-supplements/tools/sql_guard.py) | 可直接跑的改表校验器 + `samples/` 三份样例 SQL | 数据开发 / CI |
+| **⑥ 本体建设** | [`06-ontology/ontology-howto.md`](06-ontology/ontology-howto.md) | **本体到底怎么建**：七个阶段、五要素填法（含歧义拆分）、三个关键决策、五条验收门禁、五个坑、起手式 | 要建本体的人 |
+| | [`06-ontology/templates.md`](06-ontology/templates.md) | 9 个模板（场域声明 / 资产清单 / 候选术语表 / 五要素表 / 绑定表 / 映射三元组 / 澄清卡 / 门禁清单 / 30 天推进表）+ 3 个可直接用的提示词 | 同上 |
 
 ## 三条阅读路径
 
