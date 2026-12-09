@@ -1,7 +1,6 @@
 # 场景本体 · 一周冲刺模板（一人一场景）
 
 > 适用：Data Duo 内建本体，个人盘个人（个人 / 相关 / 重点 + 业务知识与需求交付对齐），一周一人一个场景，抽成个人本体。
-> ⚡ **觉得重？先看一页版 [`scenario-template-lite.md`](scenario-template-lite.md)**（10 分钟能填完）；本文件是详细版，给要抠工时系数与完整判据的人。
 > 用法：把本文件复制一份，改名为 `{场景名}-{你的名字}.md`，按 Part A → F 顺序填。**带 ⬜ 的是待填项，带 ◆ 的是判据（不满足就别往下走）。**
 > 配套：[`ontology-howto.md`](ontology-howto.md)（方法论）｜[`templates.md`](templates.md)（五要素表等细模板）
 

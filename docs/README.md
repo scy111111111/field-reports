@@ -30,8 +30,7 @@
 | | [`05-supplements/tools/sql_guard.py`](05-supplements/tools/sql_guard.py) | 可直接跑的改表校验器 + `samples/` 三份样例 SQL | 数据开发 / CI |
 | **⑥ 本体建设** | [`06-ontology/ontology-howto.md`](06-ontology/ontology-howto.md) | **本体到底怎么建**：七个阶段、五要素填法（含歧义拆分）、三个关键决策、五条验收门禁、五个坑、起手式 | 要建本体的人 |
 | | [`06-ontology/templates.md`](06-ontology/templates.md) | 9 个模板（场域声明 / 资产清单 / 候选术语表 / 五要素表 / 绑定表 / 映射三元组 / 澄清卡 / 门禁清单 / 30 天推进表）+ 3 个可直接用的提示词 | 同上 |
-| | [`06-ontology/scenario-template.md`](06-ontology/scenario-template.md) | **一人一场景·一周冲刺·详细版**：case 反推 + 工时按量计价 + D1–D5 排期 + 自检八条 + 与公共层对齐 9 项 | 需要完整判据与工时系数 |
-| | [`06-ontology/scenario-template-lite.md`](06-ontology/scenario-template-lite.md) | **同上一页版**（推荐先发这个）：选场景 + 两笔账 + 5 项交付 + 3 条对齐 + D1–D5 一句话 | 直接发给团队每人填 |
+| | [`06-ontology/scenario-template.md`](06-ontology/scenario-template.md) | **一人一场景·一周冲刺模板**：case 反推选场景 + 工时按量计价 + D1–D5 排期 + 自检八条 + 与公共层对齐项 | 接任务开干的每个人 |
 
 ## 三条阅读路径
 
