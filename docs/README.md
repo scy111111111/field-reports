@@ -36,6 +36,12 @@
 | | [`07-datastack/01-user-manual.md`](07-datastack/01-user-manual.md) | 用户手册：版本特性、安装与天工切换、提示词骨架、数据采集目录、开发/验收指令、财富 loop 四步 | 数据开发同学 |
 | | [`07-datastack/02-developer-manual.md`](07-datastack/02-developer-manual.md) | 开发者手册：三个仓库与目录规范、agent 门禁、提交前检查、本体与语义开发命令 | 改 DataStack 的人 |
 | | [`07-datastack/03-ontology-skill-manual.md`](07-datastack/03-ontology-skill-manual.md) | **本体 Skill 操作手册**：包目录 8 个 YAML 职责表、分层红线、六类操作、10 节点消费协议、发布前 12 条检查 | 建本体包的人（与⑥配套） |
+| **⑧ 逻辑数仓** | [`08-logical-dw/README.md`](08-logical-dw/README.md) | **逻辑数仓知识归档**：是什么、解决什么、五个概念辨析、四份子文档导航、与本体/DataStack 的分工 | 做指标体系与问数的人 |
+| | [`08-logical-dw/01-background.md`](08-logical-dw/01-background.md) | 传统数仓三大问题完整论证；LDW / Data Fabric / Data Mesh 三家定义与对比 | 立项与汇报 |
+| | [`08-logical-dw/02-concepts.md`](08-logical-dw/02-concepts.md) | 指标三层（原子/衍生/复合）、4W1H + 裁剪口径、修饰、逻辑表与加速、术语速查 | 所有人先读这节 |
+| | [`08-logical-dw/03-metric-build-flow.md`](08-logical-dw/03-metric-build-flow.md) | 新建原子指标全流程（含审批人与 T+0/T+1 时效）、衍生与复合、7 个常见坑 | 要建指标的人 |
+| | [`08-logical-dw/04-nl2dsl.md`](08-logical-dw/04-nl2dsl.md) | NL2MQL 主 / NL2SQL 辅、MQL 请求实样、语义层必要性、**已否决方案及原因** | 做问数的人 |
+| | [`08-logical-dw/05-consumption.md`](08-logical-dw/05-consumption.md) | 四条消费路径（EasyBI 指标服务/分析型、黄金眼、JSF）、各自限制、能不能用速查表 | 接入与排查 |
 
 ## 三条阅读路径
 

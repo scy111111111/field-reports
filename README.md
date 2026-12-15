@@ -22,5 +22,6 @@ AI 原生数据开发主题的 Markdown 资料，按类别归档在 [`docs/`](do
 | ⑤ 补充资料 | [docs/05-supplements/README.md](docs/05-supplements/README.md) | 可落地的外部标准与开源实现（Ossie / ODCS / OpenLineage / sqlglot / Cube / BIRD / GX）+ 6 个可执行配方 |
 | ⑥ 本体建设 | [docs/06-ontology/ontology-howto.md](docs/06-ontology/ontology-howto.md) | 本体七阶段建法 + 五要素填法 + 验收门禁；模板与提示词在 [templates.md](docs/06-ontology/templates.md) |
 | ⑦ DataStack 官方 | [docs/07-datastack/README.md](docs/07-datastack/README.md) | 1.0.0 归档：发布亮点、用户/开发者/本体 Skill 三份手册、三处官方文档口径不一致 |
+| ⑧ 逻辑数仓 | [docs/08-logical-dw/README.md](docs/08-logical-dw/README.md) | 逻辑数仓知识归档：三大痛点、LDW/DataFabric/DataMesh、指标三层、NL2MQL、四条消费路径 |
 
 总索引：[docs/README.md](docs/README.md)｜可视化：[ai-data-dev-learning-map.html](ai-data-dev-learning-map.html)
