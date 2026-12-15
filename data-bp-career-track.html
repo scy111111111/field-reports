@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>数据 BP 转型路径与增长分析实战手册</title>
+<style>
+:root {
+  --primary: #e8394d; --primary-light: #fff1f0; --primary-dark: #cf1322;
+  --green: #52c41a; --green-light: #f6ffed;
+  --blue: #1890ff; --blue-light: #e6f7ff;
+  --orange: #faad14; --orange-light: #fffbe6;
+  --purple: #722ed1; --purple-light: #f9f0ff;
+  --bg: #f5f7fa; --card: #fff; --text: #1f2937; --text-sec: #6b7280; --border: #e5e7eb;
+  --shadow: 0 1px 3px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.03);
+  --shadow-lg: 0 10px 25px rgba(0,0,0,0.06), 0 4px 10px rgba(0,0,0,0.04);
+  --radius: 14px;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); line-height: 1.75; -webkit-font-smoothing: antialiased; }
+.container { max-width: 1180px; margin: 0 auto; padding: 32px 24px 80px; }
+
+/* Header */
+.header { background: linear-gradient(135deg, #e8394d 0%, #f5576c 50%, #ff8a80 100%); color: #fff; padding: 44px 48px; border-radius: 20px; margin-bottom: 24px; position: relative; overflow: hidden; }
+.header::before { content: ''; position: absolute; right: -60px; top: -60px; width: 280px; height: 280px; background: rgba(255,255,255,0.06); border-radius: 50%; }
+.header::after { content: ''; position: absolute; right: 80px; bottom: -40px; width: 160px; height: 160px; background: rgba(255,255,255,0.04); border-radius: 50%; }
+.header h1 { font-size: 30px; font-weight: 800; letter-spacing: 0.5px; position: relative; z-index: 1; }
+.header .sub { margin-top: 8px; opacity: 0.9; font-size: 14px; letter-spacing: 0.3px; position: relative; z-index: 1; }
+.header .tags { margin-top: 16px; display: flex; gap: 8px; flex-wrap: wrap; position: relative; z-index: 1; }
+.header .tags span { background: rgba(255,255,255,0.18); backdrop-filter: blur(4px); padding: 5px 16px; border-radius: 20px; font-size: 12.5px; }
+
+/* Nav */
+.nav { background: var(--card); border-radius: var(--radius); padding: 16px 24px; margin-bottom: 24px; box-shadow: var(--shadow); display: flex; gap: 8px; flex-wrap: wrap; position: sticky; top: 12px; z-index: 50; }
+.nav a { text-decoration: none; color: var(--text-sec); font-size: 13.5px; font-weight: 500; padding: 6px 14px; border-radius: 20px; transition: all 0.2s; }
+.nav a:hover { background: var(--primary-light); color: var(--primary); }
+
+/* Section */
+.section { background: var(--card); border-radius: var(--radius); padding: 34px 38px; margin-bottom: 22px; box-shadow: var(--shadow); border: 1px solid rgba(0,0,0,0.03); }
+.section-title { font-size: 19px; font-weight: 700; margin-bottom: 6px; padding-left: 14px; border-left: 4px solid var(--primary); display: flex; align-items: center; gap: 10px; }
+.section-title .num { color: var(--primary); font-size: 15px; font-weight: 800; }
+.section-desc { color: var(--text-sec); font-size: 13.5px; margin: 10px 0 24px 18px; }
+
+h3 { font-size: 15.5px; font-weight: 700; margin: 26px 0 12px; color: var(--text); }
+h3:first-of-type { margin-top: 0; }
+p { margin-bottom: 12px; font-size: 14.5px; }
+ul, ol { margin: 0 0 14px 22px; font-size: 14.5px; }
+li { margin-bottom: 7px; }
+strong { font-weight: 700; }
+code { background: #f3f4f6; padding: 2px 6px; border-radius: 4px; font-size: 13px; font-family: 'SF Mono', Consolas, monospace; color: #cf1322; }
+
+/* Callout */
+.callout { border-radius: 12px; padding: 20px 24px; margin: 18px 0; font-size: 14.5px; position: relative; }
+.callout.key { background: linear-gradient(135deg, #fffbf0 0%, #fff5f5 100%); border: 1px solid #ffe0cc; }
+.callout.info { background: var(--blue-light); border: 1px solid #bae0ff; }
+.callout.warn { background: var(--orange-light); border: 1px solid #ffe58f; }
+.callout.good { background: var(--green-light); border: 1px solid #b7eb8f; }
+.callout .label { font-size: 12px; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; margin-bottom: 8px; display: block; }
+.callout.key .label { color: var(--primary); }
+.callout.info .label { color: var(--blue); }
+.callout.warn .label { color: #d48806; }
+.callout.good .label { color: #389e0d; }
+.callout p:last-child { margin-bottom: 0; }
+
+/* Table */
+.table-wrap { overflow-x: auto; margin: 16px 0 20px; border-radius: 10px; border: 1px solid var(--border); }
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; background: #fff; }
+th { background: #fafbfc; text-align: left; padding: 13px 16px; font-weight: 700; color: var(--text); border-bottom: 2px solid var(--border); white-space: nowrap; font-size: 13px; }
+td { padding: 13px 16px; border-bottom: 1px solid #f0f1f3; vertical-align: top; line-height: 1.65; }
+tr:last-child td { border-bottom: none; }
+tbody tr:hover { background: #fafbfc; }
+td.center, th.center { text-align: center; }
+
+/* Badge */
+.badge { display: inline-block; padding: 2px 10px; border-radius: 12px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+.badge.red { background: var(--primary-light); color: var(--primary-dark); }
+.badge.green { background: var(--green-light); color: #389e0d; }
+.badge.blue { background: var(--blue-light); color: #096dd9; }
+.badge.orange { background: var(--orange-light); color: #d48806; }
+.badge.gray { background: #f3f4f6; color: #6b7280; }
+.badge.purple { background: var(--purple-light); color: #531dab; }
+
+/* Funnel */
+.funnel { display: flex; align-items: stretch; gap: 10px; margin: 20px 0; flex-wrap: wrap; }
+.funnel .step { flex: 1; min-width: 130px; background: linear-gradient(160deg,#fafbfc,#f4f6f9); border: 1px solid var(--border); border-radius: 10px; padding: 16px 14px; text-align: center; }
+.funnel .step .name { font-size: 13.5px; font-weight: 700; margin-bottom: 6px; }
+.funnel .step .hint { font-size: 11.5px; color: var(--text-sec); line-height: 1.6; }
+
+/* Quadrant grid */
+.quad { display: grid; grid-template-columns: 90px 1fr 1fr; grid-template-rows: 40px 1fr 1fr; gap: 8px; margin: 20px 0; font-size: 13px; }
+.quad .axis-y { grid-column: 1; grid-row: 2 / span 2; writing-mode: vertical-rl; transform: rotate(180deg); display: flex; align-items: center; justify-content: center; color: var(--text-sec); font-size: 12.5px; }
+.quad .axis-x { grid-column: 2 / span 2; grid-row: 1; display: flex; align-items: center; justify-content: center; color: var(--text-sec); font-size: 12.5px; }
+.quad .cell { border-radius: 10px; padding: 16px; border: 1px solid; }
+.quad .cell .t { font-weight: 700; font-size: 13.5px; margin-bottom: 6px; }
+.quad .cell .d { font-size: 12.5px; line-height: 1.65; }
+.quad .c1 { background: var(--green-light); border-color: #b7eb8f; }
+.quad .c2 { background: #fff1f0; border-color: #ffa39e; }
+.quad .c3 { background: var(--blue-light); border-color: #bae0ff; }
+.quad .c4 { background: #f5f5f5; border-color: #e0e0e0; }
+
+/* Resume paper */
+.resume { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 32px 36px; margin: 20px 0; box-shadow: var(--shadow); }
+.resume .r-name { font-size: 21px; font-weight: 800; letter-spacing: 0.5px; }
+.resume .r-meta { font-size: 12.5px; color: var(--text-sec); margin-top: 6px; }
+.resume .r-title { margin-top: 10px; font-size: 14px; font-weight: 700; color: var(--primary); }
+.resume hr { border: none; border-top: 1px solid var(--border); margin: 18px 0; }
+.resume .r-h { font-size: 13px; font-weight: 800; letter-spacing: 1px; color: var(--primary); margin-bottom: 12px; text-transform: uppercase; }
+.resume ul { margin-left: 18px; }
+.resume li { font-size: 13.5px; margin-bottom: 9px; line-height: 1.75; }
+.resume .fill { color: var(--primary); font-weight: 700; }
+
+/* Steps */
+.steps { counter-reset: s; }
+.steps .step-item { position: relative; padding-left: 52px; margin-bottom: 22px; }
+.steps .step-item::before { counter-increment: s; content: counter(s); position: absolute; left: 0; top: 0; width: 34px; height: 34px; border-radius: 50%; background: var(--primary-light); color: var(--primary); font-weight: 800; font-size: 15px; display: flex; align-items: center; justify-content: center; }
+.steps .step-item .st { font-weight: 700; font-size: 14.5px; margin-bottom: 6px; }
+.steps .step-item .sd { font-size: 13.5px; color: #374151; line-height: 1.75; }
+
+/* Code block */
+.formula { background: #1f2937; color: #e5e7eb; border-radius: 10px; padding: 18px 22px; font-family: 'SF Mono', Consolas, monospace; font-size: 13px; line-height: 2; margin: 14px 0; overflow-x: auto; }
+.formula .hl { color: #fbbf24; }
+
+/* Two col */
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 18px 0; }
+.panel { background: #fafbfc; border: 1px solid var(--border); border-radius: 10px; padding: 20px 22px; }
+.panel .ph { font-size: 13px; font-weight: 800; margin-bottom: 10px; letter-spacing: 0.3px; }
+.panel.bad .ph { color: var(--red); }
+.panel.good2 .ph { color: var(--green); }
+.panel ul { margin-left: 18px; margin-bottom: 0; }
+.panel li { font-size: 13px; }
+
+.footer { text-align: center; color: #9ca3af; font-size: 12.5px; margin-top: 40px; line-height: 2; }
+
+@media (max-width: 768px) {
+  .container { padding: 16px 12px 60px; }
+  .header { padding: 28px 22px; border-radius: 14px; }
+  .header h1 { font-size: 21px; }
+  .section { padding: 24px 20px; }
+  .cols { grid-template-columns: 1fr; }
+  .quad { grid-template-columns: 60px 1fr 1fr; }
+  .resume { padding: 22px 18px; }
+  .nav { position: static; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <h1>数据 BP 转型路径与增长分析实战手册</h1>
+    <div class="sub">互联网支付业务 · 3 年数据 BP + 数据开发 · 面向业务岗的转型路线与落地方案</div>
+    <div class="tags">
+      <span>支付业务</span><span>用户增长</span><span>数据 BP</span><span>增量分析</span><span>简历重构</span>
+    </div>
+  </div>
+
+  <div class="nav">
+    <a href="#s1">01 位置诊断</a>
+    <a href="#s2">02 赛道价值</a>
+    <a href="#s3">03 出口排序</a>
+    <a href="#s4">04 核心抓手</a>
+    <a href="#s5">05 数据准备</a>
+    <a href="#s6">06 报告骨架</a>
+    <a href="#s7">07 简历</a>
+    <a href="#s8">08 行动计划</a>
+  </div>
+
+  <!-- ============ 01 ============ -->
+  <div class="section" id="s1">
+    <div class="section-title"><span class="num">01</span>位置诊断：你站在哪一级</div>
+    <div class="section-desc">同样叫"数据 BP"，做的活可能差三个层级。先确认自己实际在哪。</div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th style="width:80px">层级</th><th style="width:180px">典型动作</th><th>产出形态</th><th style="width:150px">市场定价</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="badge gray">L1 取数型</span></td>
+            <td>接到需求 → 写 SQL → 给数</td>
+            <td>一张表、一个看板</td>
+            <td>可替代，等同于数据开发</td>
+          </tr>
+          <tr>
+            <td><span class="badge blue">L2 解释型</span></td>
+            <td>指标跌了 → 定位原因 → 告诉业务</td>
+            <td>归因报告、异动预警</td>
+            <td>有溢价，但仍属支持岗</td>
+          </tr>
+          <tr>
+            <td><span class="badge red">L3 决策型</span></td>
+            <td>提出假设 → 验证 → 给策略 → 推动落地 → 复盘算账</td>
+            <td>能改预算、能改策略的建议</td>
+            <td>业务 BP / 商分，独立定价</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>三个自查问题</h3>
+    <div class="cols">
+      <div class="panel">
+        <div class="ph">① 指标口径谁定？</div>
+        <ul>
+          <li>你定，业务照着用 → 已在 L3 门口</li>
+          <li>别人定，你只负责算 → 停在 L1</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <div class="ph">② 业务目标拆解你参与吗？</div>
+        <ul>
+          <li>参与讨论、给拆解建议 → L2 以上</li>
+          <li>事后才知道目标 → L1</li>
+        </ul>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="ph">③ 你的建议被采纳过吗？有没有量化结果？</div>
+      <ul>
+        <li>有，且能说出"改了什么、指标动了多少" → <strong>L3，可以直接投业务岗</strong></li>
+        <li>没有 → 缺的不是能力，是<strong>一次完整的"假设—验证—推动—复盘"闭环</strong></li>
+      </ul>
+    </div>
+
+    <div class="callout key">
+      <span class="label">核心判断</span>
+      <p>你已经具备 3 年的 BP 标签和支付业务背景，<strong>不需要走"先做桥梁岗换标签"的迂回路线</strong>——那是给纯技术背景的人准备的。你要补的不是身份，是<strong>一个能证明"我的分析改变了业务决策"的案例</strong>。</p>
+    </div>
+
+    <div class="callout warn">
+      <span class="label">隐性风险</span>
+      <p>数据 BP + 数据开发双肩挑，容易<strong>两头都不深</strong>：技术上比不过专职开发，业务上又被日常取数占满时间。往业务走的必要条件是——<strong>主动卸掉纯开发类的活</strong>，把时间换到业务侧。</p>
+    </div>
+  </div>
+
+  <!-- ============ 02 ============ -->
+  <div class="section" id="s2">
+    <div class="section-title"><span class="num">02</span>赛道价值：支付线是稀缺资产</div>
+    <div class="section-desc">不要把它当作"通用数仓经验"卖掉，那是折价出售。</div>
+
+    <h3>你在增长侧，不在清结算侧</h3>
+    <p>拉新、绑卡、促活促交易、费用监控——这四件事串起来是一条完整的支付用户增长漏斗，而且每一环都是业务 KPI，不是技术指标。</p>
+
+    <div class="funnel">
+      <div class="step"><div class="name">拉新</div><div class="hint">新增绑卡用户<br>获客成本</div></div>
+      <div class="step"><div class="name">绑卡</div><div class="hint">首绑成功率<br>卡种/银行分布</div></div>
+      <div class="step"><div class="name">首交</div><div class="hint">绑卡→首交转化<br>支付成功率</div></div>
+      <div class="step"><div class="name">促活促交易</div><div class="hint">月交易频次<br>交易笔数/金额</div></div>
+      <div class="step"><div class="name">复购</div><div class="hint">留存/流失<br>LTV</div></div>
+    </div>
+
+    <p>横向贯穿两条线：<strong>支付成功率</strong>（转化损耗）与<strong>费用 / ROI</strong>（成本效率）。合起来就是单位经济模型（UE）——业务方和老板最关心的一张表。</p>
+
+    <h3>三层价值，市场按层定价</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th style="width:120px">层次</th><th>内容</th><th style="width:150px">稀缺度</th></tr></thead>
+        <tbody>
+          <tr><td><strong>技术层</strong></td><td>建支付数仓、跑任务、对账管道</td><td><span class="badge gray">低 · 谁都能做</span></td></tr>
+          <tr><td><strong>业务层</strong></td><td>懂支付业务链路：绑卡、通道、成功率、营销费用结构</td><td><span class="badge orange">高 · 业务+技术混合</span></td></tr>
+          <tr><td><strong>决策层</strong></td><td>定义核心指标、解释波动、支撑定价与增长策略</td><td><span class="badge red">最高 · 极稀缺</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout info">
+      <span class="label">行情锚点</span>
+      <p>字节「支付业务经营分析-国际支付」30–50K·15 薪，要求 3–5 年；「国际支付—支付业务战略分析」30–60K·15 薪，同样 3–5 年。北京移动支付公司商业分析岗 75% 落在 20–50K。这个价位比通用数据开发高一档，溢价来自"支付"两个字。</p>
+    </div>
+  </div>
+
+  <!-- ============ 03 ============ -->
+  <div class="section" id="s3">
+    <div class="section-title"><span class="num">03</span>出口排序：四条路怎么选</div>
+    <div class="section-desc">按"迁移难度 × 天花板"排序，不是按热度。</div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th style="width:190px">路径</th><th class="center" style="width:110px">迁移难度</th><th class="center" style="width:140px">薪资参考<br><span style="font-weight:400;font-size:11px;color:#9ca3af">北京 / 3–5年</span></th><th class="center" style="width:90px">天花板</th><th>说明</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>① 支付业务经营分析</strong><br><span style="font-size:12px;color:#9ca3af">同赛道升级</span></td>
+            <td class="center"><span class="badge green">低 · 半步</span></td>
+            <td class="center"><strong>30–50K</strong></td>
+            <td class="center"><span class="badge red">高</span></td>
+            <td>从"给支付建数据"变成"给支付做决策"，不换行业不换知识，只换站位</td>
+          </tr>
+          <tr>
+            <td><strong>② 支付风控策略</strong></td>
+            <td class="center"><span class="badge orange">中</span></td>
+            <td class="center"><strong>20–50K</strong></td>
+            <td class="center"><span class="badge red">很高</span></td>
+            <td>直接对损失率负责，业务属性最硬；需补风控指标与策略思维</td>
+          </tr>
+          <tr>
+            <td><strong>③ 支付 → 信贷 / 消金</strong></td>
+            <td class="center"><span class="badge orange">中</span></td>
+            <td class="center"><strong>20–40K</strong></td>
+            <td class="center"><span class="badge blue">中高</span></td>
+            <td>支付流水是最好的信贷特征来源，稳定性最好，35 岁后不贬值</td>
+          </tr>
+          <tr>
+            <td><strong>④ 清算基础设施</strong><br><span style="font-size:12px;color:#9ca3af">网联 / 银联</span></td>
+            <td class="center"><span class="badge gray">中高</span></td>
+            <td class="center">稳但涨幅慢</td>
+            <td class="center"><span class="badge gray">中</span></td>
+            <td>支付清算最正统的甲方，政策属性；多数岗位卡硕士学历</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout key">
+      <span class="label">推荐组合</span>
+      <p><strong>① 为主，② 为并行选项。</strong>①是半步——你已经在支付业务旁边，只差从"支持方"变成"决策方"。②的天花板更高，因为你是对 P&amp;L 负责，不是对报表负责，但需要补风控的专业语言。</p>
+    </div>
+
+    <h3>一个明显的增量方向：跨境 / 国际支付</h3>
+    <p>头部平台的支付类岗位大量挂在"国际支付"下面，说明出海支付是当下最缺人的细分——多币种清结算、跨境合规、外卡收单，市场供给极少。<strong>如果你现在做国内支付，主动接一个跨境项目，是性价比最高的加分动作。</strong></p>
+
+    <h3>风向提示：三条不要走的路</h3>
+    <ul>
+      <li><strong>纯技术深挖</strong>（湖仓、实时计算、AI 数据工程）——你已明确往业务靠，这条是反向</li>
+      <li><strong>裸投"商业分析师/业务 BP"</strong>——岗位卡"3 年商分/策略/咨询经验"，简历会被直接筛掉</li>
+      <li><strong>一步到位跳"支付商分高级经理"</strong>——门槛在"8 年 + 3 年管理 + 硕士"，不是技术问题，是年限问题</li>
+    </ul>
+  </div>
+
+  <!-- ============ 04 ============ -->
+  <div class="section" id="s4">
+    <div class="section-title"><span class="num">04</span>核心抓手：短期促活 vs 长期心智</div>
+    <div class="section-desc">你观察到的"促活策略都是短期目标、不从用户心智出发"——这不是抱怨，是你能做出的最高价值分析。</div>
+
+    <div class="callout key">
+      <span class="label">最锋利的一句判断</span>
+      <p><strong>补贴培养的是"等补贴"的心智，不是"用支付"的心智。</strong>用户记住的是"这家有羊毛"，不是"这家好用"。这句话在面试里说出来，面试官立刻知道你懂增长，不是懂报表。</p>
+    </div>
+
+    <h3>把观察翻译成可分析的问题</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th style="width:220px">业务语言</th><th>数据语言</th></tr></thead>
+        <tbody>
+          <tr><td>这些交易里有多少是本来就有的？</td><td>增量 vs 自然量（基线）</td></tr>
+          <tr><td>补贴停了这批用户还在吗？</td><td>cohort 留存 vs 一次性</td></tr>
+          <tr><td>这波促活到底赚没赚？</td><td>净增量 ROI，不是 GMV</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>四步分析框架</h3>
+    <div class="steps">
+      <div class="step-item">
+        <div class="st">拆增量</div>
+        <div class="sd">把促活期交易拆成「基线（没补贴也会发生）」+「增量（因为补贴才发生）」。方法：同质对照组 / AB / 断点回归。<strong>这一步是全部结论的地基，做不实后面全塌。</strong></div>
+      </div>
+      <div class="step-item">
+        <div class="st">看留存曲线</div>
+        <div class="sd">把"补贴获取用户"和"自然获取用户"分成两个 cohort，看补贴结束后 2/4/8 周的交易渗透率。曲线掉回基线甚至更低 → 纯薅羊毛。</div>
+      </div>
+      <div class="step-item">
+        <div class="st">算净增量 ROI</div>
+        <div class="sd">分子为负，就说明在花钱买好看的数字。这个算式摆给老板看，比十页 PPT 有力。</div>
+      </div>
+      <div class="step-item">
+        <div class="st">用户分层，把"广撒"改成"精准"</div>
+        <div class="sd">按「补贴敏感度 × 留存」切四格，把预算从浪费区挪到有效区。</div>
+      </div>
+    </div>
+
+    <div class="formula">
+      <span class="hl">真实 ROI</span> = ( 增量交易额 × 毛利率 − 补贴成本 ) ÷ 补贴成本
+      <br>
+      <span class="hl">净收益</span> = 可节约补贴额 − ( GMV 损失 × 毛利率 )
+    </div>
+
+    <h3>补贴效率四象限</h3>
+    <div class="quad">
+      <div class="axis-x">横轴 → 补贴敏感度（有/无补贴的交易差额）　纵轴 ↑ 90天留存率</div>
+      <div class="axis-y">留存率 ↑</div>
+      <div class="cell c3">
+        <div class="t">左上 · 自然用户</div>
+        <div class="d">低敏感、高留存<br><strong>不用投</strong>：本来就会用，补贴纯浪费</div>
+      </div>
+      <div class="cell c1">
+        <div class="t">右上 · 值得投</div>
+        <div class="d">高敏感、高留存<br><strong>加大投</strong>：真需求被价格门槛挡住，转化为习惯</div>
+      </div>
+      <div class="cell c4">
+        <div class="t">左下 · 放弃</div>
+        <div class="d">低敏感、低留存<br><strong>不做</strong>：无价值人群</div>
+      </div>
+      <div class="cell c2">
+        <div class="t">右下 · 羊毛党</div>
+        <div class="d">高敏感、低留存<br><strong>立刻砍</strong>：价格驱动型伪增量，绑了就走</div>
+      </div>
+    </div>
+
+    <p>大部分公司的补贴是<strong>均匀撒在四个格子里的</strong>，钱主要浪费在右上（本来是自然用户）和右下（羊毛党）。你要做的就是把这笔钱挪到左上那格。</p>
+
+    <div class="callout warn">
+      <span class="label">必须注意的分寸</span>
+      <p><strong>别把这个做成"证明老板错了"。</strong>短期 KPI 是老板定的，直接说"这套促活是假的"等于打脸，结论再对也推不动。<br>正确姿势：<strong>"这波促活照做，但把 X% 的预算从右下挪到右上，同样的 GMV 成本降 X%。"</strong>站在老板的目标里给更优解，而不是站在对立面指出问题。这个分寸感比分析能力更稀缺。</p>
+    </div>
+  </div>
+
+  <!-- ============ 05 ============ -->
+  <div class="section" id="s5">
+    <div class="section-title"><span class="num">05</span>数据准备：六张表与三个坑</div>
+    <div class="section-desc">分析能不能做，取决于数据拿不拿得到。先盘数据，再谈分析。</div>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th style="width:150px">表</th><th>关键字段</th><th style="width:170px">用来回答</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>交易明细</strong><br><span style="font-size:11.5px;color:#9ca3af">核心事实表</span></td>
+            <td>流水号、用户ID、交易时间、金额、交易类型、支付渠道、商户类目、<strong>入口/场景</strong>、订单状态、失败原因码、<strong>是否退款</strong></td>
+            <td>增量怎么拆<br>留存怎么算</td>
+          </tr>
+          <tr>
+            <td><strong>用户属性</strong></td>
+            <td>用户ID、注册时间、<strong>来源渠道（自然/投放/补贴）</strong>、首绑时间、首交时间、城市、设备、实名状态</td>
+            <td>分 cohort<br>区分自然量</td>
+          </tr>
+          <tr>
+            <td><strong>绑卡表</strong></td>
+            <td>用户ID、卡ID、绑卡时间、卡类型、卡组织、发卡行、绑卡状态、<strong>解绑时间</strong></td>
+            <td>绑卡质量<br>识别"绑了就走"</td>
+          </tr>
+          <tr>
+            <td><strong>补贴/费用</strong><br><span style="font-size:11.5px;color:#e8394d">最容易拿不到</span></td>
+            <td>活动ID、活动类型、<strong>用户ID</strong>、补贴金额、承担方、发放时间、核销时间</td>
+            <td>算真实 ROI</td>
+          </tr>
+          <tr>
+            <td><strong>活动参与</strong></td>
+            <td>活动ID、用户ID、参与时间、是否达成条件、是否领奖</td>
+            <td>活动级归因</td>
+          </tr>
+          <tr>
+            <td><strong>实验分组</strong><br><span style="font-size:11.5px;color:#e8394d">最关键</span></td>
+            <td>用户ID、实验ID、分组（实验/对照）、分组时间</td>
+            <td>拆增量</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>三个最容易卡住的地方</h3>
+    <div class="steps">
+      <div class="step-item">
+        <div class="st">对照组 —— 分析成立的地基</div>
+        <div class="sd">没有实验分组，算出来的"增量"就是猜的。有 AB 平台直接拉名单；<strong>没有就退而用准实验</strong>：<br>
+        · <strong>断点回归</strong>：找某地区/渠道先上后上政策的时间点，前后对比<br>
+        · <strong>双重差分 DID</strong>：选一个没做活动的相似城市做对照<br>
+        · <strong>倾向得分匹配 PSM</strong>：用注册时间、首交金额、活跃度配对<br>
+        这三种方法在面试里能说出来，本身就是加分项。</div>
+      </div>
+      <div class="step-item">
+        <div class="st">补贴金额落到用户级 —— 十个公司八个拿不到</div>
+        <div class="sd">多数公司补贴躺在财务系统里，只有活动总额。降级方案：活动级总成本 ÷ 参与人数 = 人均补贴，做近似分摊。精度掉一档，结论方向不会错。</div>
+      </div>
+      <div class="step-item">
+        <div class="st">解绑数据 —— 最容易被忽略但最说明问题</div>
+        <div class="sd">"绑了卡、领完补贴、马上解绑"是最典型的纯羊毛。这是论证"补贴买到伪用户"最直接的证据。</div>
+      </div>
+    </div>
+
+    <div class="callout good">
+      <span class="label">最小可行版本</span>
+      <p>表缺一半也没关系，凑齐三样就能先跑：<strong>① 交易明细（用户ID、时间、金额、状态、入口）② 用户来源标签（自然 or 补贴）③ 补贴金额（用户级或活动级）</strong>。有这三样就能做 cohort 留存对比 + 粗略净 ROI。先跑通一版，有初步结论再去要更细的数据，比一上来要全量容易得多。</p>
+    </div>
+
+    <h3>两个口径必须先对齐</h3>
+    <ul>
+      <li><strong>退款必须冲减交易额</strong> —— 否则 GMV 虚高、ROI 虚好</li>
+      <li><strong>用户ID 要在支付账户与用户中心之间打通</strong> —— 否则 cohort 会散</li>
+    </ul>
+  </div>
+
+  <!-- ============ 06 ============ -->
+  <div class="section" id="s6">
+    <div class="section-title"><span class="num">06</span>结论文档骨架</div>
+    <div class="section-desc">逻辑咬合：图1 证明问题存在 → 图2 解释成因 → 图3 给出解法。别人挑不出断层。</div>
+
+    <h3>标题与结论先行</h3>
+    <div class="callout key">
+      <p style="font-size:16px;font-weight:800;margin-bottom:10px">短期促活的增量真伪与补贴效率优化</p>
+      <p><strong>一句话结论：</strong>当前促活补贴中约 <span class="fill" style="color:#e8394d;font-weight:700">【X%】</span> 投放在低留存、高敏感人群，带来的是账面 GMV 而非真实增量；若按分层重配预算，可在 GMV 基本持平的前提下节约费用 <span class="fill" style="color:#e8394d;font-weight:700">【X 万元/季度】</span>。</p>
+      <p><strong>三个支撑数字：</strong>① 促活期真实增量占比仅【X%】　② 补贴停止后【4】周渗透率回落至【X%】，低于自然用户【X】pp　③ 净增量 ROI 为【X】，其中【X%】补贴落在负 ROI 人群</p>
+    </div>
+
+    <h3>三张关键图</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th style="width:130px">图</th><th style="width:230px">怎么画</th><th>结论句模板</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>图1 增量拆解</strong></td>
+            <td>折线双线：实线实际交易额、虚线反事实基线，中间<strong>填充阴影=增量</strong></td>
+            <td>活动期交易额增长【X%】，剔除基线后真实增量仅【X%】，【X%】为自然发生</td>
+          </tr>
+          <tr>
+            <td><strong>图2 留存曲线</strong></td>
+            <td>两条曲线：X=补贴结束后第 2/4/8/12 周，Y=周交易渗透率；补贴用户 vs 自然用户</td>
+            <td>补贴用户第【4】周回落至【X%】，低于自然用户【X】pp，补贴未形成使用习惯</td>
+          </tr>
+          <tr>
+            <td><strong>图3 补贴四象限</strong></td>
+            <td>散点：X=补贴敏感度，Y=90天留存，<strong>气泡大小=该人群补贴金额</strong></td>
+            <td>【X%】补贴金额落在右下象限（高敏感低留存），属纯价格驱动型用户</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>策略建议</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th style="width:110px">象限</th><th class="center" style="width:110px">现状占比</th><th>建议动作</th></tr></thead>
+        <tbody>
+          <tr><td><span class="badge green">右上</span></td><td class="center">【X%】</td><td>加大投入，补贴转"习惯养成"型（阶梯奖励 / 连续交易）</td></tr>
+          <tr><td><span class="badge blue">左上</span></td><td class="center">【X%】</td><td>停止现金补贴，改用权益 / 服务类非现金激励</td></tr>
+          <tr><td><span class="badge red">右下</span></td><td class="center">【X%】</td><td>削减，改为一次性小额、设门槛防薅</td></tr>
+          <tr><td><span class="badge gray">左下</span></td><td class="center">【X%】</td><td>直接放弃</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p><strong>补贴形式从"降价"转向"养习惯"：</strong>一次性立减培养"等补贴"心智；连续交易奖励、阶梯返现培养"多用"心智。同样的钱，后者留下的是习惯。</p>
+
+    <div class="callout info">
+      <span class="label">决定老板采不采纳的一段话</span>
+      <p>"本方案不削减总预算，只调整结构；建议分 <strong>2 个活动周期灰度验证</strong>，第一期保持总 GMV 目标不变，仅替换【X%】预算投向，观察增量 ROI 变化后再全量。"—— <strong>保住他的 KPI，才谈得上优化。</strong></p>
+    </div>
+
+    <h3>边界与风险（写这段才显专业）</h3>
+    <ul>
+      <li><strong>对照组局限</strong>：若用准实验（DID/断点），结论受选择偏差影响，需在附录说明处理方式</li>
+      <li><strong>归因边界</strong>：留存下降可能叠加产品体验、竞品动作等因素，本分析识别相关性与方向，不做排他性归因</li>
+      <li><strong>不做的事</strong>：不建议一次性砍掉全部低效补贴，避免短期 GMV 断崖引发业务方抵触</li>
+    </ul>
+
+    <div class="callout good">
+      <span class="label">留一手</span>
+      <p>如果数据跑出来发现<strong>增量是真的</strong>（补贴用户留存并不差、ROI 为正），那就如实写"补贴整体有效，但存在【X%】的结构性浪费"。<strong>分析师的信誉来自敢推翻自己的预设</strong>，老板最怕"先有结论再找数据"。结论是什么就写什么，这份材料的价值反而更高。</p>
+    </div>
+  </div>
+
+  <!-- ============ 07 ============ -->
+  <div class="section" id="s7">
+    <div class="section-title"><span class="num">07</span>简历重构</div>
+    <div class="section-desc">从"数据建设者"换成"增长决策者"。方括号为待填真实数字。</div>
+
+    <h3>技术说法 → 业务说法</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th style="width:45%">现在的写法</th><th>改成</th></tr></thead>
+        <tbody>
+          <tr><td>负责支付线数据建设</td><td>负责支付用户增长全链路数据体系，覆盖拉新/绑卡/首交/促活/促交易</td></tr>
+          <tr><td>搭建数仓、开发 ETL 任务</td><td>统一指标口径，成为业务、财务、风控的共用基准</td></tr>
+          <tr><td>支撑业务方取数需求</td><td>作为业务侧数据接口，支撑 X 个团队的决策</td></tr>
+          <tr><td>做了 XX 报表 / 看板</td><td>通过 XX 分析定位 XX 问题，推动 XX 调整，XX 指标提升 X%</td></tr>
+          <tr><td>监控支付成功率</td><td>监控渠道/场景/卡种维度成功率波动，输出异常归因，支撑修复</td></tr>
+          <tr><td>负责费用监控</td><td>建立补贴投放 CAC/ROI/回收周期评估口径，识别低效投放，推动预算结构调整</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>主线简历（可直接投）</h3>
+    <div class="resume">
+      <div class="r-name">【姓名】</div>
+      <div class="r-meta">【手机】｜【邮箱】｜北京｜3 年经验</div>
+      <div class="r-title">支付业务数据 BP ｜ 用户增长 × 数据开发</div>
+      <hr>
+      <div class="r-h">核心优势</div>
+      <ul>
+        <li><strong>懂支付，也懂增长</strong>：3 年扎根支付业务，熟悉拉新—绑卡—首交—促活—促交易全链路，能独立完成指标口径定义与业务归因</li>
+        <li><strong>分析不排队</strong>：具备数据开发能力（SQL / Python / 数仓建模），从取数到建模到结论一条链自己跑通，不依赖排期</li>
+        <li><strong>能从监控走到决策</strong>：不止于出看板和预警，能提出假设、验证归因、给出可执行策略并推动落地</li>
+      </ul>
+      <hr>
+      <div class="r-h">工作经历</div>
+      <p style="font-size:13.5px;margin-bottom:10px"><strong>【公司名称】</strong>｜支付业务数据 BP / 数据开发｜【20XX.X – 至今】</p>
+      <ul>
+        <li><strong>搭建支付增长全链路指标体系</strong>：覆盖拉新、绑卡、首交、促活、促交易五环节，定义<span class="fill">【N】</span>个核心指标口径（新增绑卡数、首绑成功率、绑卡-首交转化率、月交易频次、复购率、CAC、ROI），成为增长、产品、运营三方共用的口径基准</li>
+        <li><strong>主导支付转化漏斗归因</strong>：定位【绑卡 / 首交】环节流失，输出归因结论并推动【产品 / 运营】侧优化，绑卡成功率由<span class="fill">【X%】</span>提升至<span class="fill">【Y%】</span>，对应首交转化提升<span class="fill">【X】</span>pp</li>
+        <li><strong>负责营销费用监控与效率分析</strong>：建立补贴投放的 CAC、ROI、回收周期评估口径，覆盖【立减 / 返现 / 券】等<span class="fill">【N】</span>类活动，识别低效投放<span class="fill">【N】</span>项，推动预算结构调整，季度节约营销费用约<span class="fill">【X 万元】</span></li>
+        <li><strong>建设支付数据底座</strong>：完成【交易 / 绑卡 / 活动】主题域建模与<span class="fill">【N】</span>张宽表开发，支撑增长团队自助分析，取数需求响应周期从<span class="fill">【X】</span>天缩短至<span class="fill">【X】</span>小时</li>
+        <li><strong>参与支付成功率专项</strong>：监控【渠道 / 场景 / 卡种】维度成功率波动，输出异常归因<span class="fill">【N】</span>份，支撑【XX】侧修复，成功率稳定在<span class="fill">【X%】</span>以上</li>
+      </ul>
+      <hr>
+      <div class="r-h">重点项目</div>
+      <p style="font-size:13.5px;font-weight:700;margin-bottom:10px">短期促活策略的增量真伪验证与补贴效率优化</p>
+      <ul>
+        <li><strong>背景</strong>：促活策略以短期冲量为导向，GMV 增长但用户心智未建立，补贴效果存疑</li>
+        <li><strong>方法</strong>：通过【对照组 / 双重差分】拆解真实增量、cohort 跟踪补贴用户留存、测算净增量 ROI，并按"补贴敏感度 × 留存"四象限对用户与预算分层</li>
+        <li><strong>结论</strong>：识别出<span class="fill">【X%】</span>的补贴投放在高敏感、低留存人群，属价格驱动型伪增量；补贴用户停止后【4】周交易渗透率回落至<span class="fill">【X%】</span>，低于自然用户<span class="fill">【X】</span>pp</li>
+        <li><strong>结果</strong>：提出预算分层重配方案，在总预算与 GMV 基本持平前提下，预计季度节约费用<span class="fill">【X 万元】</span>；方案已在<span class="fill">【N】</span>个活动灰度验证</li>
+      </ul>
+      <hr>
+      <div class="r-h">专业技能</div>
+      <ul>
+        <li><strong>业务</strong>：支付业务链路、用户增长模型（AARRR / 单位经济模型）、指标体系设计、营销费用 ROI 评估</li>
+        <li><strong>数据</strong>：SQL（熟练）、Python（分析/建模）、Hive / Spark、BI 工具（Tableau / 观远 / QuickBI）</li>
+        <li><strong>方法</strong>：AB 测试、cohort 分析、DID / PSM 等准实验方法</li>
+        <li><strong>通用</strong>：跨团队推动、分析报告撰写与汇报</li>
+      </ul>
+    </div>
+
+    <h3>按目标岗位微调</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th style="width:200px">目标岗位</th><th>调整动作</th></tr></thead>
+        <tbody>
+          <tr><td><strong>支付 / 增长商业分析</strong></td><td>就用上面这版，重点项目放最前，突出四象限与 ROI 测算</td></tr>
+          <tr><td><strong>数据产品经理（增长方向）</strong></td><td>把"数据底座"一条提前并扩写，强调指标体系与自助分析平台设计，弱化费用那条</td></tr>
+          <tr><td><strong>用户增长 / 策略运营</strong></td><td>弱化 SQL / Python，把"预算重配方案落地 + 灰度验证"扩写成完整项目，强调推动与结果</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout warn">
+      <span class="label">两条铁律</span>
+      <p><strong>一、"数据底座"那条别删。</strong>它是你区别于纯商分的地方——别人做分析要等排期，你自己就能跑。这在业务分析岗是加分项。<br>
+      <strong>二、数字宁可小、必须真。</strong>面试官一定会追问"你怎么归因到是你的分析起作用的""口径怎么定义"。编的数字撑不过两个追问。</p>
+    </div>
+  </div>
+
+  <!-- ============ 08 ============ -->
+  <div class="section" id="s8">
+    <div class="section-title"><span class="num">08</span>行动计划</div>
+    <div class="section-desc">从"知道"到"能拿去面试讲"，中间只差一个做完的案例。</div>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th style="width:110px">阶段</th><th style="width:230px">动作</th><th>交付物</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>第 1–2 周</strong><br><span style="font-size:11.5px;color:#9ca3af">盘数据</span></td>
+            <td>按六张表清单逐项核对"有 / 口径不清 / 没有"，确认对照组与补贴金额能否拿到</td>
+            <td>一张数据可得性清单 + 缺口对接人</td>
+          </tr>
+          <tr>
+            <td><strong>第 3–4 周</strong><br><span style="font-size:11.5px;color:#9ca3af">跑增量</span></td>
+            <td>拆基线、算增量、跑 cohort 留存、算净 ROI</td>
+            <td>三张图的初稿（数据可以不完美，方向要对）</td>
+          </tr>
+          <tr>
+            <td><strong>第 5–6 周</strong><br><span style="font-size:11.5px;color:#9ca3af">出结论</span></td>
+            <td>四象限分层、算节约金额、写预算重配方案</td>
+            <td>一页纸结论 + 完整报告</td>
+          </tr>
+          <tr>
+            <td><strong>第 7–8 周</strong><br><span style="font-size:11.5px;color:#9ca3af">推落地</span></td>
+            <td>找业务方灰度一个活动，拿到"改了以后指标动了多少"</td>
+            <td><strong>一个可写进简历的闭环案例</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout key">
+      <span class="label">一句话收尾</span>
+      <p><strong>别往外跳，往上一层跳。</strong>你现在站的位置（支付 + 数据 + 3 年 + 增长侧）本身就稀缺，缺的只是把"数据建设者"的身份，换成"支付业务判断者"。而这个换法，不靠跳槽，靠一个做完的案例。</p>
+    </div>
+  </div>
+
+  <div class="footer">
+    数据 BP 转型路径与增长分析实战手册<br>
+    薪资与岗位信息来自公开招聘页面，仅作区间参考，实际以具体 offer 为准
+  </div>
+
+</div>
+</body>
+</html>
