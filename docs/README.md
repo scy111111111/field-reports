@@ -1,8 +1,8 @@
 # AI 原生数据开发 · 文档库
 
 > 主题：把「AI 写 SQL」升级为「可交付、可审计、可沉淀」的数据开发流水线。
-> 素材来源：6 份内部材料（3 篇 JoySpace 文档 + 3 场会议纪要）+ 1 篇外部研究。
-> 维护：sunchenyu8｜整理日期：2026-12-08｜版本：v1.1
+> 素材来源：6 份内部材料（3 篇 JoySpace 文档 + 3 场会议纪要）+ 1 篇外部研究 + DataStack 1.0.0 三份官方手册。
+> 维护：sunchenyu8｜整理日期：2026-12-11｜版本：v1.2
 
 ## 在线版（推荐先看这个）
 
@@ -32,6 +32,10 @@
 | **⑥ 本体建设** | [`06-ontology/ontology-howto.md`](06-ontology/ontology-howto.md) | **本体到底怎么建**：七个阶段、五要素填法（含歧义拆分）、三个关键决策、五条验收门禁、五个坑、起手式 | 要建本体的人 |
 | | [`06-ontology/templates.md`](06-ontology/templates.md) | 9 个模板（场域声明 / 资产清单 / 候选术语表 / 五要素表 / 绑定表 / 映射三元组 / 澄清卡 / 门禁清单 / 30 天推进表）+ 3 个可直接用的提示词 | 同上 |
 | | [`06-ontology/scenario-template.md`](06-ontology/scenario-template.md) | **一人一场景·一周冲刺模板**：case 反推选场景 + 工时按量计价 + D1–D5 排期 + 自检八条 + 与公共层对齐项 | 接任务开干的每个人 |
+| **⑦ DataStack 官方** | [`07-datastack/README.md`](07-datastack/README.md) | **DataStack 1.0.0 资料归档**：五个亮点、三份手册导航、关键仓库与权限、与我们五要素的映射、**三处官方文档口径不一致** | 用 DataStack 的人 |
+| | [`07-datastack/01-user-manual.md`](07-datastack/01-user-manual.md) | 用户手册：版本特性、安装与天工切换、提示词骨架、数据采集目录、开发/验收指令、财富 loop 四步 | 数据开发同学 |
+| | [`07-datastack/02-developer-manual.md`](07-datastack/02-developer-manual.md) | 开发者手册：三个仓库与目录规范、agent 门禁、提交前检查、本体与语义开发命令 | 改 DataStack 的人 |
+| | [`07-datastack/03-ontology-skill-manual.md`](07-datastack/03-ontology-skill-manual.md) | **本体 Skill 操作手册**：包目录 8 个 YAML 职责表、分层红线、六类操作、10 节点消费协议、发布前 12 条检查 | 建本体包的人（与⑥配套） |
 
 ## 三条阅读路径
 
