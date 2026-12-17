@@ -1,0 +1,19 @@
+version: 1
+terms:
+  # 错3：没写 evidence；错4：引用了不存在的概念
+  - id: term-exposure-uv
+    name: 黄金频道页曝光用户数
+    concept_refs: [concept-not-exist]
+    publish_status: published
+    evidence_status: read
+    confirm_status: confirmed
+    # 错5：published 却没有 owner_business
+  # 错6：未发布却没写 pending_item
+  - id: term-click-uv
+    name: 黄金频道页点击用户数
+    concept_refs: [concept-exposure]
+    evidence: "需求 XX-5678"
+    publish_status: draft
+    evidence_status: read
+    confirm_status: pending_confirm
+    owner_business: sunchenyu8

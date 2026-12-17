@@ -1,0 +1,19 @@
+version: 1
+concepts:
+  # 错1：概念层塞了 SQL
+  - id: concept-exposure
+    name: 曝光
+    description: select count(distinct user_pin) from app.app.dwd_gold_pay_1d
+    publish_status: published
+    evidence_status: read
+    confirm_status: confirmed
+    owner_business: sunchenyu8
+  # 错2：id 不符合命名规范
+  - id: Concept_黄金_曝光
+    name: 黄金曝光
+    description: 黄金页面曝光
+    publish_status: draft
+    evidence_status: unread
+    confirm_status: pending_confirm
+    pending_item: 待确认
+    owner_business: sunchenyu8

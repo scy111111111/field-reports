@@ -1,0 +1,17 @@
+# 词条事实层：具体的产品、动作、事件、状态、客群、渠道、定价、指标、时间词条
+# 🔴 红线：不写物理表、字段、SQL、JOIN、DDL、码值
+version: 1
+terms: []
+# 填法示例：
+# terms:
+#   - id: term-exposure-uv
+#     name: 黄金频道页曝光用户数
+#     aliases: [曝光UV, 曝光人数]      # 大家平时怎么叫
+#     description: 当天在黄金频道页产生曝光行为的去重用户数
+#     concept_refs: [concept-exposure] # 必须指向 concepts.yaml 里存在的 id
+#     evidence: "需求 XX-1234 / 看板黄金日报"   # 必填，必须是能点开的出处
+#     publish_status: published
+#     evidence_status: read
+#     confirm_status: confirmed
+#     owner_business: <erp>
+#     owner_tech: <erp>

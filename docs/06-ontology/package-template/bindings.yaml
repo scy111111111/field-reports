@@ -1,0 +1,20 @@
+# 绑定与证据层：落到哪张表哪个字段，以及证据
+# ✅ 物理信息（表、字段、码值、生效期）只许出现在这里和 table_semantics.yaml
+version: 1
+bindings: []
+# 填法示例：
+# bindings:
+#   - id: bind-exposure-uv
+#     name: 曝光UV 绑定 dwd_gold_pay_1d
+#     term_ref: term-exposure-uv
+#     table: app.app.dwd_gold_pay_1d     # 建议写全 库.表
+#     field: user_pin
+#     row_key: [user_pin, dt, page_id]
+#     effective_from: "2026-11-01"
+#     status: confirmed                  # confirmed|candidate|gap
+#     evidence: "DDL 2026-12-01 / 口径知识库检索"
+#     publish_status: published
+#     evidence_status: read
+#     confirm_status: confirmed
+#     owner_business: <erp>
+#     owner_tech: <erp>

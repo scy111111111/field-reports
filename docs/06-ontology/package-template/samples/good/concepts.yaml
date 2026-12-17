@@ -1,0 +1,11 @@
+version: 1
+concepts:
+  - id: concept-exposure
+    name: 曝光
+    aliases: [曝光事件]
+    description: 用户在页面上看到某个元素的行为，计数单位是去重用户或其行为次数
+    publish_status: published
+    evidence_status: read
+    confirm_status: confirmed
+    owner_business: sunchenyu8
+    owner_tech: sunchenyu8

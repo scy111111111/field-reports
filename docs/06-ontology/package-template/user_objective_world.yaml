@@ -1,0 +1,15 @@
+# 用户客观世界：宿主、入口、页面、元素、页面事件、动线、页面冲突
+# 🔴 红线：零 SQL、零 JOIN、零物理表字段
+version: 1
+surfaces: []
+# 只在有"页面/动线/漏斗"类问题时才填
+# surfaces:
+#   - id: page-gold-channel
+#     name: 黄金频道页
+#     description: 用户从 App 首页进入黄金频道后看到的页面
+#     entry: App 首页金刚位
+#     events: [曝光, 点击]
+#     publish_status: draft
+#     evidence_status: read
+#     confirm_status: pending_confirm
+#     pending_item: 待补页面埋点截图

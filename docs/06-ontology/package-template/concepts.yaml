@@ -1,0 +1,15 @@
+# 概念层：只写"有哪些类事物、能有什么关系"
+# 🔴 红线：这里零 SQL、零物理表、零字段、零码值。具体词条去 term_facts.yaml
+version: 1
+concepts: []
+# 填法示例（复制后改）：
+# concepts:
+#   - id: concept-exposure            # 必填，^[a-z][a-z0-9_-]*$，带类型前缀
+#     name: 曝光                      # 必填，1-50 字符，不写物理表名
+#     aliases: [曝光事件]             # 可选，一项一个
+#     description: 用户在页面上看到某个元素的行为    # 必填，<=500 字符
+#     publish_status: published       # draft|pending_confirm|published|offline
+#     evidence_status: read           # unread|read|conflict
+#     confirm_status: confirmed       # pending_confirm|confirmed|rejected
+#     owner_business: <erp>           # published 时必填
+#     owner_tech: <erp>

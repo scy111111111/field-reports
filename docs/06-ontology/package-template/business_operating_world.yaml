@@ -1,0 +1,14 @@
+# 业务经营世界：业务范围、主体、行为、业务事件、状态、判定、度量、资源、平台动作链
+# 🔴 红线：零 SQL、零 JOIN、零物理表字段
+version: 1
+operating_world: []
+# 只在有"状态流转/判定规则/度量口径"类问题时才填
+# operating_world:
+#   - id: op-exposure
+#     name: 曝光
+#     description: 用户在页面看到元素即记为一次曝光行为
+#     subject: 用户
+#     publish_status: draft
+#     evidence_status: unread
+#     confirm_status: pending_confirm
+#     pending_item: 待业务方确认曝光判定口径

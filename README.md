@@ -21,7 +21,7 @@ AI 原生数据开发主题的 Markdown 资料，按类别归档在 [`docs/`](do
 | ③ 素材原文 | [docs/03-sources/](docs/03-sources/) | 3 篇 JoySpace 文档 + 3 场会议纪要 |
 | ④ 外部参考 | [docs/04-references/](docs/04-references/) | 本体锁定机制与五条自有化原则；[Palantir 本体论与七层架构](docs/04-references/industry-ontology-practice.md) |
 | ⑤ 补充资料 | [docs/05-supplements/README.md](docs/05-supplements/README.md) | 可落地的外部标准与开源实现（Ossie / ODCS / OpenLineage / sqlglot / Cube / BIRD / GX）+ 6 个可执行配方 |
-| ⑥ 本体建设 | [docs/06-ontology/ontology-howto.md](docs/06-ontology/ontology-howto.md) | 本体七阶段建法 + 五要素填法 + 验收门禁；模板与提示词在 [templates.md](docs/06-ontology/templates.md) |
+| ⑥ 本体建设 | [docs/06-ontology/ontology-howto.md](docs/06-ontology/ontology-howto.md) | 本体七阶段建法 + 五要素填法 + 验收门禁；模板与提示词在 [templates.md](docs/06-ontology/templates.md)；**抽取规范** [04-extraction-rules.md](docs/06-ontology/04-extraction-rules.md)；**包结构** [05-package-layout.md](docs/06-ontology/05-package-layout.md)；可复制的 [包模板+校验器](docs/06-ontology/package-template/) |
 | ⑦ DataStack 官方 | [docs/07-datastack/README.md](docs/07-datastack/README.md) | 1.0.0 归档：发布亮点、用户/开发者/本体 Skill 三份手册、三处官方文档口径不一致 |
 | ⑧ 逻辑数仓 | [docs/08-logical-dw/README.md](docs/08-logical-dw/README.md) | 逻辑数仓知识归档：三大痛点、LDW/DataFabric/DataMesh、指标三层、NL2MQL、四条消费路径 |
 | ⑨ 本体与语义层 | [docs/09-semantic-layer/README.md](docs/09-semantic-layer/README.md) | 建设研讨：一个真相源 / 两种投影 / 认证分级、8 家业界对标、6 个待定事项 |

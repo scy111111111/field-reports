@@ -1,0 +1,19 @@
+# 语义层：怎么算（去重键、过滤、聚合、时间粒度、路由）
+# 🔴 红线：这里写"结构化表达"，不写整条 SQL；不写未绑定的表字段
+version: 1
+semantics: []
+# 填法示例：
+# semantics:
+#   - id: sem-exposure-uv
+#     name: 曝光UV 计算语义
+#     term_ref: term-exposure-uv
+#     aggregation: count_distinct        # 怎么算：count/count_distinct/sum...
+#     dedup_key: user_pin                # 按什么去重
+#     filters:                           # 过滤条件（只引用已登记码值）
+#       - "is_test_account = 0"
+#     time_granularity: day              # hour|day|week|month
+#     route_status: confirmed            # confirmed|candidate|gap
+#     publish_status: published
+#     evidence_status: read
+#     confirm_status: confirmed
+#     owner_business: <erp>

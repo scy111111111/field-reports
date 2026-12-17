@@ -1,0 +1,16 @@
+version: 1
+semantics:
+  - id: sem-exposure-uv
+    name: 曝光UV 计算语义
+    description: 按用户去重，排除测试账号，天粒度
+    term_ref: term-exposure-uv
+    aggregation: count_distinct
+    dedup_key: user_pin
+    filters:
+      - "is_test_account = 0"
+    time_granularity: day
+    route_status: confirmed
+    publish_status: published
+    evidence_status: read
+    confirm_status: confirmed
+    owner_business: sunchenyu8
