@@ -97,9 +97,9 @@
 
 ## 六、待核实清单（不要当结论引用）
 
-1. **NVIDIA 开源的"本体设计方法"**——需要具体仓库地址或官方文档，目前未见，暂不写入方法论文。
-2. **DataBuddy**——国内产品，需官网或文档才能判断其本体实现方式。
-3. **秦志伟分享的 JoySpace 页面**——无权限，需文档所有者授权后补读。
-4. **百度百家号文章**——被验证码拦截，未取到正文。
+1. ~~**NVIDIA 开源的"本体设计方法"**~~ ✅ **已核实**：仓库为 [`NVIDIA/auto-ontology`](https://github.com/NVIDIA/auto-ontology)，Apache-2.0，Python 框架，定位是在数据之上构建语义化、图结构的推理层，目标是确定性查询生成与更可解释的 AI。官方口径：自动生成的只是**业务草稿**，必须专家测试、修订、认证后才可信。注意其"提速 90%"指**构建效率**，**公开取数准确率数据没有**。
+2. **DataBuddy**——资料已定位（《本体立骨架，语义供给刻度》、产品文档、Unity Semantics 架构、Agent Runtime 实践），但**本次未逐篇打开核实**；引用 83.5%→95.9% 时请注明出处。详见 [`../09-semantic-layer/02-industry-benchmark.md`](../09-semantic-layer/02-industry-benchmark.md)
+3. **秦志伟分享的 JoySpace 页面**——无权限（`JOYSPACE_ACCESS_DENIED`），需文档所有者授权后补读
+4. **百度百家号文章**——被验证码拦截，未取到正文
 
-> 这四项补齐后，本文的"国内实践"部分才算完整；目前只有 Palantir 一条腿。
+> 这一轮补充后，"国内实践"不再只有一条腿：DataBuddy、蚂蚁、Apache Ossie、NVIDIA 的内容已归档到 [`../09-semantic-layer/`](../09-semantic-layer/README.md)（素材来自另一份内部研讨文档）。

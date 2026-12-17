@@ -42,6 +42,10 @@
 | | [`08-logical-dw/03-metric-build-flow.md`](08-logical-dw/03-metric-build-flow.md) | 新建原子指标全流程（含审批人与 T+0/T+1 时效）、衍生与复合、7 个常见坑 | 要建指标的人 |
 | | [`08-logical-dw/04-nl2dsl.md`](08-logical-dw/04-nl2dsl.md) | NL2MQL 主 / NL2SQL 辅、MQL 请求实样、语义层必要性、**已否决方案及原因** | 做问数的人 |
 | | [`08-logical-dw/05-consumption.md`](08-logical-dw/05-consumption.md) | 四条消费路径（EasyBI 指标服务/分析型、黄金眼、JSF）、各自限制、能不能用速查表 | 接入与排查 |
+| **⑨ 本体与语义层** | [`09-semantic-layer/README.md`](09-semantic-layer/README.md) | **建设研讨归档**：一个真相源/两种投影/认证分级、五个关键数字（含核实状态）、与已有三套材料的关系、三条底线 | 定方案与汇报 |
+| | [`09-semantic-layer/01-core-model.md`](09-semantic-layer/01-core-model.md) | 为什么要做（四个理由）、六段架构、本体三层演进、DAU 全链路示例、三条关键规则、与 Palantir 的差异 | 同上 |
+| | [`09-semantic-layer/02-industry-benchmark.md`](09-semantic-layer/02-industry-benchmark.md) | 8 家对标：能学什么/不能照搬什么；NVIDIA 与 Spider 2.0 已核实；选型路径 | 做选型与评审 |
+| | [`09-semantic-layer/03-six-debates.md`](09-semantic-layer/03-six-debates.md) | 6 个必须定的事（范围/真相源/谁编谁审/消费方式/试点/度量）+ 每条的建议判断 + 优先级 | 开会前必读 |
 
 ## 三条阅读路径
 
