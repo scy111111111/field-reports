@@ -1,0 +1,10 @@
+version: 1
+concepts:
+  - id: concept-exposure
+    name: 曝光
+    aliases: [曝光事件]
+    description: 白条中心场页面上元素被用户看到的行为，口径含坑位聚合
+    publish_status: published
+    evidence_status: read
+    confirm_status: confirmed
+    owner_business: lisi

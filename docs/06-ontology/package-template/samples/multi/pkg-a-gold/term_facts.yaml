@@ -1,0 +1,12 @@
+version: 1
+terms:
+  - id: term-exposure-uv
+    name: 黄金频道页曝光用户数
+    aliases: [曝光UV, 曝光人数]
+    description: 当天在黄金频道页产生曝光行为的去重用户数
+    concept_refs: [concept-exposure]
+    evidence: "需求 XX-1234"
+    publish_status: published
+    evidence_status: read
+    confirm_status: confirmed
+    owner_business: zhangsan

@@ -34,7 +34,7 @@
 | | [`06-ontology/scenario-template.md`](06-ontology/scenario-template.md) | **一人一场景·一周冲刺模板**：case 反推选场景 + 工时按量计价 + D1–D5 排期 + 自检八条 + 与公共层对齐项 | 接任务开干的每个人 |
 | | [`06-ontology/04-extraction-rules.md`](06-ontology/04-extraction-rules.md) | **抽取规范**：规则三层（结构/抽取/准入）、必收-可缓-拒收、4 条推断规则、重合率量化“多主观”、三层卡口 | 定规则的负责人 / 全员开工前 |
 | | [`06-ontology/05-package-layout.md`](06-ontology/05-package-layout.md) | **本体包结构**：7 个核心 YAML + 4 个扩展 + ossie 产物 + 码值登记处，逐文件职责/禁写、抽取顺序、最小可用包 | 自己建包的人 |
-| | [`06-ontology/package-template/`](06-ontology/package-template/) | **可直接复制的包模板** + [`validate.py`](06-ontology/package-template/validate.py) 结构校验器 + good/bad 两组样例 | 每人开工第一件事 |
+| | [`06-ontology/package-template/`](06-ontology/package-template/) | **可直接复制的包模板** + [`validate.py`](06-ontology/package-template/validate.py) 单包结构校验 + [`cross_check.py`](06-ontology/package-template/cross_check.py) 跨包一致性检查 + good/bad/multi 三组样例 | 每人开工第一件事 |
 | **⑦ DataStack 官方** | [`07-datastack/README.md`](07-datastack/README.md) | **DataStack 1.0.0 资料归档**：五个亮点、三份手册导航、关键仓库与权限、与我们五要素的映射、**三处官方文档口径不一致** | 用 DataStack 的人 |
 | | [`07-datastack/01-user-manual.md`](07-datastack/01-user-manual.md) | 用户手册：版本特性、安装与天工切换、提示词骨架、数据采集目录、开发/验收指令、财富 loop 四步 | 数据开发同学 |
 | | [`07-datastack/02-developer-manual.md`](07-datastack/02-developer-manual.md) | 开发者手册：三个仓库与目录规范、agent 门禁、提交前检查、本体与语义开发命令 | 改 DataStack 的人 |

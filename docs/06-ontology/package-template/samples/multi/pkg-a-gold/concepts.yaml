@@ -1,0 +1,18 @@
+version: 1
+concepts:
+  - id: concept-exposure
+    name: 曝光
+    aliases: [曝光事件]
+    description: 用户在页面上看到某个元素的行为
+    publish_status: published
+    evidence_status: read
+    confirm_status: confirmed
+    owner_business: zhangsan
+  - id: concept-click
+    name: 点击
+    aliases: [点击事件]
+    description: 用户点击页面上某个元素的行为
+    publish_status: draft
+    evidence_status: unread
+    confirm_status: pending_confirm
+    pending_item: 待补点击埋点口径
