@@ -49,6 +49,7 @@
 | | [`09-semantic-layer/01-core-model.md`](09-semantic-layer/01-core-model.md) | 为什么要做（四个理由）、六段架构、本体三层演进、DAU 全链路示例、三条关键规则、与 Palantir 的差异 | 同上 |
 | | [`09-semantic-layer/02-industry-benchmark.md`](09-semantic-layer/02-industry-benchmark.md) | 8 家对标：能学什么/不能照搬什么；NVIDIA 与 Spider 2.0 已核实；选型路径 | 做选型与评审 |
 | | [`09-semantic-layer/03-six-debates.md`](09-semantic-layer/03-six-debates.md) | 6 个必须定的事（范围/真相源/谁编谁审/消费方式/试点/度量）+ 每条的建议判断 + 优先级 | 开会前必读 |
+| **⑩ WBO 实现参考** | [`10-wbo/README.md`](10-wbo/README.md) | **财富业务本体 WBO v1.7**：四层结构（概念/场景/关系/规则）、176 概念六类正交、场景层用组合收敛搜索空间、advisory 不阻断、与 7-YAML 包的缺口对照、3 个追问 | 做本体架构设计 |
 
 ## 三条阅读路径
 
