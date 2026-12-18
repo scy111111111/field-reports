@@ -50,6 +50,7 @@
 | | [`09-semantic-layer/02-industry-benchmark.md`](09-semantic-layer/02-industry-benchmark.md) | 8 家对标：能学什么/不能照搬什么；NVIDIA 与 Spider 2.0 已核实；选型路径 | 做选型与评审 |
 | | [`09-semantic-layer/03-six-debates.md`](09-semantic-layer/03-six-debates.md) | 6 个必须定的事（范围/真相源/谁编谁审/消费方式/试点/度量）+ 每条的建议判断 + 优先级 | 开会前必读 |
 | **⑩ WBO 实现参考** | [`10-wbo/README.md`](10-wbo/README.md) | **财富业务本体 WBO v1.7**：四层结构（概念/场景/关系/规则）、176 概念六类正交、场景层用组合收敛搜索空间、advisory 不阻断、与 7-YAML 包的缺口对照、3 个追问 | 做本体架构设计 |
+| **⑪ 剧本库（原文）** | [`11-wealth-playbooks/README.md`](11-wealth-playbooks/README.md) | **财富组 15 个 Playbook 原文**：按「已有目标表 × 口径是否已定 × 改动范围」路由（不靠关键词）、B0→B5 主流程、B2 五路召回、7 条硬规矩 | 要懂剧本怎么写的 |
 
 ## 三条阅读路径
 

@@ -26,5 +26,6 @@ AI 原生数据开发主题的 Markdown 资料，按类别归档在 [`docs/`](do
 | ⑧ 逻辑数仓 | [docs/08-logical-dw/README.md](docs/08-logical-dw/README.md) | 逻辑数仓知识归档：三大痛点、LDW/DataFabric/DataMesh、指标三层、NL2MQL、四条消费路径 |
 | ⑨ 本体与语义层 | [docs/09-semantic-layer/README.md](docs/09-semantic-layer/README.md) | 建设研讨：一个真相源 / 两种投影 / 认证分级、8 家业界对标、6 个待定事项 |
 | ⑩ WBO 实现参考 | [docs/10-wbo/README.md](docs/10-wbo/README.md) | 财富业务本体 v1.7 的四层结构（概念/场景/关系/规则）与三个可抄机制 |
+| ⑪ 剧本库（原文） | [docs/11-wealth-playbooks/README.md](docs/11-wealth-playbooks/README.md) | 财富组 15 个 Playbook 原文 + 路由判别表 + B0→B5 主流程 |
 
 总索引：[docs/README.md](docs/README.md)｜可视化：[ai-data-dev-learning-map.html](ai-data-dev-learning-map.html)
